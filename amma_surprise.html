@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>அம்மாவிற்காக ❤️ — For Our Queen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&family=Noto+Sans+Tamil:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f9d0d8;
+    --rose: #e8a0b0;
+    --deep-rose: #c0687a;
+    --sky: #d6eaf8;
+    --blue-soft: #aed6f1;
+    --blue-deep: #5dade2;
+    --cream: #fdf6f0;
+    --gold: #e8c56d;
+    --text-dark: #3a2a2e;
+    --text-mid: #7a5560;
+    --text-light: #b08a95;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── FLOATING HEARTS ─── */
+  #hearts-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .float-heart {
+    position: absolute;
+    bottom: -60px;
+    font-size: 20px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-15deg) scale(0.8); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-110vh) rotate(15deg) scale(1.2); opacity: 0; }
+  }
+
+  /* ─── SPARKLES ─── */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    animation: sparkleFade 0.8s ease forwards;
+  }
+  @keyframes sparkleFade {
+    0%   { transform: scale(0) rotate(0); opacity: 1; }
+    100% { transform: scale(1.5) rotate(45deg); opacity: 0; }
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 24px;
+  }
+
+  /* ─── WELCOME SECTION ─── */
+  #welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(160deg, #fce4ec 0%, #e3f2fd 50%, #fce4ec 100%);
+    overflow: hidden;
+  }
+  #welcome::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(255,182,193,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(173,216,230,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .welcome-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: clamp(12px, 2.5vw, 15px);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    opacity: 0;
+    animation: fadeUp 1s 0.4s ease forwards;
+  }
+  .welcome-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 9vw, 80px);
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #c0687a, #e8a0b0, #5dade2, #c0687a);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 6s ease infinite, fadeUp 1s 0.8s ease forwards;
+    opacity: 0;
+    margin: 18px 0 10px;
+  }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+  }
+  .welcome-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(28px, 7vw, 64px);
+    color: var(--deep-rose);
+    opacity: 0;
+    animation: fadeUp 1s 1.2s ease forwards, pulse 3s 2s ease-in-out infinite;
+    text-shadow: 0 4px 30px rgba(192,104,122,0.35);
+  }
+  @keyframes pulse {
+    0%, 100% { text-shadow: 0 4px 30px rgba(192,104,122,0.35); }
+    50%       { text-shadow: 0 4px 50px rgba(192,104,122,0.7); }
+  }
+  .welcome-subtitle {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: clamp(14px, 3vw, 18px);
+    color: var(--text-mid);
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeUp 1s 1.6s ease forwards;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 1s 2.2s ease forwards;
+  }
+  .scroll-hint span {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .scroll-arrow {
+    width: 2px;
+    height: 30px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: arrowBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes arrowBounce {
+    0%, 100% { transform: scaleY(1); opacity: 0.6; }
+    50%       { transform: scaleY(1.4); opacity: 1; }
+  }
+  .glow-ring {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(232,160,176,0.3);
+    animation: ringPulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .glow-ring:nth-child(2) { width: 550px; height: 550px; animation-delay: 0.7s; border-color: rgba(173,214,241,0.25); }
+  .glow-ring:nth-child(3) { width: 700px; height: 700px; animation-delay: 1.4s; border-color: rgba(232,160,176,0.15); }
+  @keyframes ringPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50%       { transform: scale(1.05); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── MUSIC PLAYER ─── */
+  #music-bar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(232,160,176,0.4);
+    border-radius: 50px;
+    padding: 10px 18px;
+    box-shadow: 0 8px 32px rgba(192,104,122,0.15);
+    animation: fadeUp 1s 2.5s ease forwards;
+    opacity: 0;
+  }
+  #music-bar .note { font-size: 18px; animation: noteBounce 1s ease-in-out infinite; }
+  @keyframes noteBounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-4px); }
+  }
+  #music-bar .music-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-mid);
+    font-weight: 300;
+  }
+  #music-toggle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--deep-rose), var(--blue-deep));
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  #music-toggle:hover { transform: scale(1.1); }
+  .visualizer {
+    display: flex; align-items: flex-end; gap: 2px; height: 20px;
+  }
+  .visualizer-bar {
+    width: 3px;
+    background: linear-gradient(to top, var(--rose), var(--blue-soft));
+    border-radius: 2px;
+    animation: vizAnim 0.8s ease-in-out infinite;
+  }
+  .visualizer-bar:nth-child(1) { height: 8px;  animation-delay: 0s; }
+  .visualizer-bar:nth-child(2) { height: 14px; animation-delay: 0.15s; }
+  .visualizer-bar:nth-child(3) { height: 10px; animation-delay: 0.3s; }
+  .visualizer-bar:nth-child(4) { height: 16px; animation-delay: 0.45s; }
+  .visualizer-bar:nth-child(5) { height: 8px;  animation-delay: 0.6s; }
+  @keyframes vizAnim {
+    0%, 100% { transform: scaleY(1); }
+    50%       { transform: scaleY(1.8); }
+  }
+  .visualizer.paused .visualizer-bar { animation-play-state: paused; }
+
+  /* ─── SECTION TITLES ─── */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: block;
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 48px);
+    text-align: center;
+    color: var(--text-dark);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--deep-rose);
+  }
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, var(--rose), var(--blue-soft));
+    margin: 0 auto 56px;
+    border-radius: 2px;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── QUOTES SECTION ─── */
+  #quotes {
+    background: linear-gradient(180deg, #fce4ec 0%, #e3f2fd 100%);
+  }
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .quote-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(232,160,176,0.3);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .quote-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(192,104,122,0.15);
+  }
+  .quote-card::before {
+    content: '❝';
+    position: absolute;
+    top: 12px; left: 20px;
+    font-size: 60px;
+    color: rgba(232,160,176,0.25);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .quote-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(to right, var(--rose), var(--blue-soft), var(--rose));
+    background-size: 200% 100%;
+    animation: gradSlide 3s linear infinite;
+  }
+  @keyframes gradSlide {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+  .quote-text {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: clamp(14px, 3vw, 16px);
+    line-height: 1.9;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+  .quote-emoji { font-size: 28px; display: block; margin-top: 12px; }
+
+  /* ─── GALLERY SECTION ─── */
+  #gallery {
+    background: var(--cream);
+  }
+  .gallery-slider {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 20px 80px rgba(192,104,122,0.18);
+  }
+  .gallery-track {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .gallery-slide {
+    min-width: 100%;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+    opacity: 0.12;
+  }
+  .gallery-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px;
+  }
+  .gallery-icon { font-size: 72px; margin-bottom: 20px; display: block; }
+  .gallery-caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 4vw, 26px);
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .gallery-sub {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  .slide-1 { background: linear-gradient(135deg, #fce4ec, #f8bbd9); }
+  .slide-2 { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+  .slide-3 { background: linear-gradient(135deg, #fce4ec, #e8f5e9); }
+  .slide-4 { background: linear-gradient(135deg, #fff8e1, #fce4ec); }
+  .slide-5 { background: linear-gradient(135deg, #e8eaf6, #e3f2fd); }
+  .gallery-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .gallery-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--rose);
+    background: white;
+    color: var(--deep-rose);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-btn:hover {
+    background: var(--deep-rose);
+    color: white;
+    transform: scale(1.1);
+  }
+  .gallery-dots { display: flex; gap: 8px; }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--rose);
+    opacity: 0.4;
+    transition: opacity 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .dot.active { opacity: 1; transform: scale(1.4); background: var(--deep-rose); }
+
+  /* ─── LETTER SECTION ─── */
+  #letter {
+    background: linear-gradient(160deg, #e3f2fd, #fce4ec, #e3f2fd);
+  }
+  .letter-card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(232,160,176,0.3);
+    border-radius: 28px;
+    padding: clamp(36px, 8vw, 64px);
+    position: relative;
+    box-shadow: 0 24px 80px rgba(192,104,122,0.12);
+  }
+  .letter-card::before {
+    content: '❤';
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    background: var(--cream);
+    padding: 0 12px;
+    line-height: 1;
+  }
+  .letter-heading {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(22px, 5vw, 34px);
+    color: var(--deep-rose);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .letter-body {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: clamp(14px, 3vw, 16px);
+    line-height: 2.2;
+    color: var(--text-dark);
+    text-align: center;
+  }
+  .letter-body p { margin-bottom: 20px; }
+  .letter-sign {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--deep-rose);
+    text-align: center;
+    margin-top: 32px;
+  }
+  .letter-hearts { text-align: center; font-size: 24px; letter-spacing: 6px; margin-top: 16px; }
+
+  /* ─── TIMELINE SECTION ─── */
+  #timeline {
+    background: var(--cream);
+  }
+  .timeline-list {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 0;
+  }
+  .timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--rose), var(--blue-soft), var(--rose));
+    transform: translateX(-50%);
+  }
+  .tl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .tl-item:nth-child(odd)  { flex-direction: row; }
+  .tl-item:nth-child(even) { flex-direction: row-reverse; }
+  .tl-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--rose);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    z-index: 1;
+    flex-shrink: 0;
+    top: 0;
+  }
+  .tl-card {
+    width: calc(50% - 36px);
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(232,160,176,0.25);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 32px rgba(192,104,122,0.08);
+    transition: transform 0.4s ease;
+  }
+  .tl-card:hover { transform: scale(1.03); }
+  .tl-year {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--blue-deep);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--deep-rose);
+    margin-bottom: 6px;
+  }
+  .tl-desc {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* ─── FINAL SECTION ─── */
+  #finale {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #fce4ec 0%, #e3f2fd 50%, #fce4ec 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #finale::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 30% 30%, rgba(255,182,193,0.5) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 60% at 70% 70%, rgba(173,216,230,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .finale-tamil {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    font-size: clamp(22px, 5vw, 40px);
+    font-weight: 600;
+    color: var(--deep-rose);
+    line-height: 1.5;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 20px rgba(192,104,122,0.3);
+  }
+  .finale-english {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 4vw, 30px);
+    color: var(--text-mid);
+    margin-bottom: 40px;
+  }
+  .finale-hearts { font-size: clamp(28px, 6vw, 48px); letter-spacing: 8px; animation: heartbeat 1.5s ease-in-out infinite; }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.15); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.1); }
+    70%       { transform: scale(1); }
+  }
+  .from-sons {
+    margin-top: 40px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(14px, 3vw, 20px);
+    color: var(--text-light);
+  }
+
+  /* ─── CONFETTI ─── */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .timeline-list::before { left: 20px; }
+    .tl-item { flex-direction: column !important; padding-left: 52px; }
+    .tl-dot { left: 20px; transform: none; }
+    .tl-card { width: 100%; }
+    .glow-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div id="hearts-container"></div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ─── WELCOME ─── -->
+<section id="welcome">
+  <div class="glow-ring"></div>
+  <div class="glow-ring"></div>
+  <div class="glow-ring"></div>
+  <p class="welcome-eyebrow">A Surprise From Your Sons ✦ உங்கள் மகன்களிடமிருந்து</p>
+  <h1 class="welcome-title">For The Queen<br>Of Our Life</h1>
+  <div class="welcome-name">அம்மா ❤️</div>
+  <p class="welcome-subtitle">உங்களின் அன்பே எங்கள் வாழ்க்கையின் ஒளி</p>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ─── MUSIC BAR ─── -->
+<div id="music-bar">
+  <span class="note">🎵</span>
+  <div>
+    <div class="music-label">அம்மா பாடல்</div>
+    <div class="visualizer" id="viz">
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+    </div>
+  </div>
+  <button id="music-toggle" title="Play / Pause">▶</button>
+</div>
+
+<!-- ─── QUOTES ─── -->
+<section id="quotes">
+  <span class="section-label reveal">அம்மாவின் அன்பு</span>
+  <h2 class="section-title reveal">Words That <em>Speak Our Heart</em></h2>
+  <div class="section-divider reveal"></div>
+  <div class="quotes-grid">
+    <div class="quote-card reveal">
+      <p class="quote-text">இந்த உலகத்தில் எதற்கும் மாற்றாக கிடைக்காத ஒன்று — அம்மாவின் அன்பு</p>
+      <span class="quote-emoji">❤️</span>
+    </div>
+    <div class="quote-card reveal">
+      <p class="quote-text">எங்கள் வாழ்க்கையின் முதல் தேவதை — அம்மா</p>
+      <span class="quote-emoji">👑</span>
+    </div>
+    <div class="quote-card reveal">
+      <p class="quote-text">நாங்கள் சிரிப்பதற்கான காரணம் நீங்கள்தான் அம்மா</p>
+      <span class="quote-emoji">💖</span>
+    </div>
+    <div class="quote-card reveal">
+      <p class="quote-text">அம்மாவின் கை பிடித்து நடக்கும் போது உலகமே பாதுகாப்பாக இருக்கும்</p>
+      <span class="quote-emoji">🌸</span>
+    </div>
+    <div class="quote-card reveal">
+      <p class="quote-text">உங்கள் கண்களில் எங்கள் உலகம் தெரிகிறது — அது நிஜம் அம்மா</p>
+      <span class="quote-emoji">🌙</span>
+    </div>
+    <div class="quote-card reveal">
+      <p class="quote-text">அம்மா என்று கூப்பிடும் போது — இதயம் நிறைகிறது, கண்கள் கலங்குகிறது</p>
+      <span class="quote-emoji">💫</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <span class="section-label reveal">நினைவுகள்</span>
+  <h2 class="section-title reveal">Our <em>Beautiful Memories</em></h2>
+  <div class="section-divider reveal"></div>
+  <div class="gallery-slider reveal">
+    <div class="gallery-track" id="galleryTrack">
+      <div class="gallery-slide slide-1">
+        <div class="gallery-bg">🌸</div>
+        <div class="gallery-content">
+          <span class="gallery-icon">👶</span>
+          <p class="gallery-caption">First Steps & First Smiles</p>
+          <p class="gallery-sub">நீங்கள் இல்லாமல் முதல் அடி எடுத்து வைக்க முடியாது</p>
+        </div>
+      </div>
+      <div class="gallery-slide slide-2">
+        <div class="gallery-bg">💙</div>
+        <div class="gallery-content">
+          <span class="gallery-icon">🏠</span>
+          <p class="gallery-caption">A Home Built With Love</p>
+          <p class="gallery-sub">உங்கள் அன்பால் நம் வீடு இனிமையானது</p>
+        </div>
+      </div>
+      <div class="gallery-slide slide-3">
+        <div class="gallery-bg">🌿</div>
+        <div class="gallery-content">
+          <span class="gallery-icon">🍲</span>
+          <p class="gallery-caption">Amma's Kitchen Magic</p>
+          <p class="gallery-sub">உங்கள் கையால் சமைத்தது தான் உலகின் சிறந்த சாப்பாடு</p>
+        </div>
+      </div>
+      <div class="gallery-slide slide-4">
+        <div class="gallery-bg">⭐</div>
+        <div class="gallery-content">
+          <span class="gallery-icon">🎓</span>
+          <p class="gallery-caption">You Believed In Us</p>
+          <p class="gallery-sub">நாங்கள் வளர்ந்தது உங்கள் நம்பிக்கையால்</p>
+        </div>
+      </div>
+      <div class="gallery-slide slide-5">
+        <div class="gallery-bg">💜</div>
+        <div class="gallery-content">
+          <span class="gallery-icon">🙏</span>
+          <p class="gallery-caption">Your Prayers, Our Shield</p>
+          <p class="gallery-sub">உங்கள் பிரார்த்தனைதான் எங்கள் கவசம்</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gallery-nav reveal">
+    <button class="gallery-btn" id="prevBtn">&#8592;</button>
+    <div class="gallery-dots" id="galleryDots"></div>
+    <button class="gallery-btn" id="nextBtn">&#8594;</button>
+  </div>
+</section>
+
+<!-- ─── TIMELINE ─── -->
+<section id="timeline">
+  <span class="section-label reveal">காலவரிசை</span>
+  <h2 class="section-title reveal">Moments We <em>Treasure Forever</em></h2>
+  <div class="section-divider reveal"></div>
+  <div class="timeline-list">
+    <div class="tl-item reveal">
+      <div class="tl-dot">🌱</div>
+      <div class="tl-card">
+        <p class="tl-year">The Beginning</p>
+        <p class="tl-title">நீங்கள் எங்கள் உலகம்</p>
+        <p class="tl-desc">உங்கள் மடியில் தூங்கியது முதல் இன்று வரை — நீங்கள்தான் எங்கள் பலம்.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">🌸</div>
+      <div class="tl-card">
+        <p class="tl-year">Childhood</p>
+        <p class="tl-title">குழந்தைப் பருவம்</p>
+        <p class="tl-desc">விழும்போது தூக்கி வைத்தீர்கள், சிரிக்கும்போது உடன் சிரித்தீர்கள்.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">📚</div>
+      <div class="tl-card">
+        <p class="tl-year">School Days</p>
+        <p class="tl-title">படிப்பும் தியாகமும்</p>
+        <p class="tl-desc">எங்களுக்காக தூக்கமின்றி உழைத்தீர்கள் — அதை நாங்கள் மறக்கவே மாட்டோம்.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">💪</div>
+      <div class="tl-card">
+        <p class="tl-year">Tough Times</p>
+        <p class="tl-title">கடினமான நாட்கள்</p>
+        <p class="tl-desc">எந்த சூழலிலும் நீங்கள் கலங்கவில்லை — அதுவே எங்கள் ஊக்கம்.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">⭐</div>
+      <div class="tl-card">
+        <p class="tl-year">Today & Always</p>
+        <p class="tl-title">இன்றும் என்றும்</p>
+        <p class="tl-desc">இன்றும் நாளையும் என்றும் — நீங்கள்தான் எங்கள் இதயம், எங்கள் ஆசை.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LETTER ─── -->
+<section id="letter">
+  <span class="section-label reveal">இதயத்திலிருந்து</span>
+  <h2 class="section-title reveal">A Letter From <em>Your Sons</em></h2>
+  <div class="section-divider reveal"></div>
+  <div class="letter-card reveal">
+    <h3 class="letter-heading">அன்பு அம்மாவிற்கு...</h3>
+    <div class="letter-body">
+      <p>இந்த வார்த்தைகள் உங்களுக்கு போதுமான அன்பை சொல்ல முடியாது — ஆனால் எங்கள் இதயம் முழுவதும் உங்களுக்காகவே துடிக்கிறது.</p>
+      <p>நீங்கள் இல்லாத ஒரு நாளும் எங்கள் வாழ்க்கையில் இல்லை. உங்கள் சிரிப்பே எங்கள் காலை வெளிச்சம், உங்கள் வார்த்தைகளே எங்கள் வழிகாட்டும் நட்சத்திரம்.</p>
+      <p>நீங்கள் பட்ட கஷ்டங்கள், நீங்கள் சிந்திய கண்ணீர், நீங்கள் செய்த தியாகங்கள் — அனைத்தும் எங்கள் நெஞ்சில் பதிந்து இருக்கின்றன.</p>
+      <p>அம்மா — நீங்கள் உலகின் மிகவும் அழகான நபர். உங்கள் அன்பு எங்களுக்கு கிடைத்த மிகப்பெரிய வரம்.</p>
+    </div>
+    <p class="letter-sign">உங்கள் அன்பு மகன்கள்</p>
+    <div class="letter-hearts">💖 💙 💖</div>
+  </div>
+</section>
+
+<!-- ─── FINALE ─── -->
+<section id="finale">
+  <div class="glow-ring"></div>
+  <div class="glow-ring"></div>
+  <p class="finale-tamil reveal">எங்களின் உலகமே நீங்கள்தான் அம்மா ❤️</p>
+  <p class="finale-english reveal">You are our world, our strength, our everything.</p>
+  <div class="finale-hearts reveal">❤️ 💙 ❤️</div>
+  <p class="from-sons reveal">— உங்கள் அன்பு மகன்களிடமிருந்து, எப்போதும் உங்களுடையவர்கள்</p>
+</section>
+
+<script>
+// ─── FLOATING HEARTS ───
+const heartContainer = document.getElementById('hearts-container');
+const heartSymbols = ['❤️','💖','💗','💕','🌸','💫','✨','🌺'];
+function spawnHeart() {
+  const h = document.createElement('div');
+  h.className = 'float-heart';
+  h.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.fontSize = (Math.random() * 14 + 12) + 'px';
+  const dur = Math.random() * 8 + 8;
+  h.style.animationDuration = dur + 's';
+  h.style.animationDelay = Math.random() * 3 + 's';
+  heartContainer.appendChild(h);
+  setTimeout(() => h.remove(), (dur + 3) * 1000);
+}
+setInterval(spawnHeart, 700);
+for (let i = 0; i < 10; i++) setTimeout(spawnHeart, i * 200);
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 80 * (Array.from(reveals).indexOf(e.target) % 4));
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => observer.observe(r));
+
+// ─── GALLERY ───
+const track = document.getElementById('galleryTrack');
+const slides = track.children.length;
+const dotsContainer = document.getElementById('galleryDots');
+let current = 0;
+let autoPlay;
+
+for (let i = 0; i < slides; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goTo(i);
+  dotsContainer.appendChild(dot);
+}
+
+function goTo(n) {
+  current = (n + slides) % slides;
+  track.style.transform = `translateX(-${current * 100}%)`;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+document.getElementById('prevBtn').onclick = () => { goTo(current - 1); resetAuto(); };
+document.getElementById('nextBtn').onclick = () => { goTo(current + 1); resetAuto(); };
+
+function resetAuto() {
+  clearInterval(autoPlay);
+  autoPlay = setInterval(() => goTo(current + 1), 4000);
+}
+resetAuto();
+
+// ─── MUSIC (Web Audio ambient tone) ───
+let audioCtx, musicPlaying = false;
+let oscillators = [], gainNodes = [];
+
+function createAmbienceMusic() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const masterGain = audioCtx.createGain();
+  masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 2);
+  masterGain.connect(audioCtx.destination);
+
+  // Soft pad tones (A minor pentatonic feel)
+  const freqs = [220, 261.63, 329.63, 392, 440, 523.25];
+  freqs.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 800;
+
+    osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+    osc.frequency.value = freq;
+
+    // Slow tremolo
+    const lfo = audioCtx.createOscillator();
+    const lfoGain = audioCtx.createGain();
+    lfo.frequency.value = 0.2 + i * 0.05;
+    lfoGain.gain.value = freq * 0.003;
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+    lfo.start();
+
+    gain.gain.value = 0.06 / freqs.length;
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(masterGain);
+    osc.start(audioCtx.currentTime + i * 0.3);
+    oscillators.push(osc);
+    gainNodes.push(gain);
+  });
+
+  return masterGain;
+}
+
+let masterGainNode;
+const btn = document.getElementById('music-toggle');
+const viz = document.getElementById('viz');
+
+btn.onclick = async () => {
+  if (!audioCtx) {
+    masterGainNode = createAmbienceMusic();
+    musicPlaying = true;
+  } else if (musicPlaying) {
+    masterGainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1);
+    musicPlaying = false;
+  } else {
+    masterGainNode.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 1);
+    musicPlaying = true;
+  }
+  btn.textContent = musicPlaying ? '⏸' : '▶';
+  viz.classList.toggle('paused', !musicPlaying);
+};
+
+// Auto-start on first interaction
+document.addEventListener('click', () => {
+  if (!audioCtx && !musicPlaying) {
+    masterGainNode = createAmbienceMusic();
+    musicPlaying = true;
+    btn.textContent = '⏸';
+  }
+}, { once: true });
+
+// ─── SPARKLES ON CLICK ───
+document.addEventListener('click', (e) => {
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = ['✨','💖','🌸','⭐','💫'][Math.floor(Math.random()*5)];
+    s.style.left = (e.clientX + (Math.random()-0.5)*60) + 'px';
+    s.style.top  = (e.clientY + (Math.random()-0.5)*60) + 'px';
+    s.style.fontSize = (Math.random()*12+10) + 'px';
+    s.style.animationDuration = (Math.random()*0.4+0.6) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 900);
+  }
+});
+
+// ─── CONFETTI (finale) ───
+const canvas = document.getElementById('confetti-canvas');
+const ctx2 = canvas.getContext('2d');
+let confettiActive = false;
+let confettiPieces = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const colors = ['#f9d0d8','#e8a0b0','#c0687a','#aed6f1','#5dade2','#e8c56d','#a8edea','#ffd6a5'];
+
+function launchConfetti() {
+  if (confettiActive) return;
+  confettiActive = true;
+  confettiPieces = [];
+  for (let i = 0; i < 180; i++) {
+    confettiPieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 6,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * 360,
+      rotSpeed: (Math.random() - 0.5) * 4,
+      vx: (Math.random() - 0.5) * 3,
+      vy: Math.random() * 3 + 2,
+      opacity: 1
+    });
+  }
+  animateConfetti();
+}
+
+function animateConfetti() {
+  ctx2.clearRect(0, 0, canvas.width, canvas.height);
+  let alive = false;
+  confettiPieces.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rotation += p.rotSpeed;
+    if (p.y > canvas.height * 0.8) p.opacity -= 0.015;
+    if (p.opacity > 0) {
+      alive = true;
+      ctx2.save();
+      ctx2.globalAlpha = Math.max(0, p.opacity);
+      ctx2.translate(p.x, p.y);
+      ctx2.rotate(p.rotation * Math.PI / 180);
+      ctx2.fillStyle = p.color;
+      ctx2.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx2.restore();
+    }
+  });
+  if (alive) requestAnimationFrame(animateConfetti);
+  else { ctx2.clearRect(0, 0, canvas.width, canvas.height); confettiActive = false; }
+}
+
+// Trigger confetti when finale section enters view
+const finaleObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    launchConfetti();
+    finaleObserver.disconnect();
+  }
+}, { threshold: 0.3 });
+finaleObserver.observe(document.getElementById('finale'));
+</script>
+</body>
+</html>
